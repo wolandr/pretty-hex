@@ -277,6 +277,7 @@ fn test_hex_write_with_simple_config() {
 }
 
 // Issue #14.
+#[cfg(feature = "alloc")]
 #[test]
 fn test_display_prefix() {
     let hex_config = HexConfig {
