@@ -1,12 +1,11 @@
 [package]
+edition = "2015"
 name = "pretty-hex"
-registry = "etrading"
-version = "0.4.3"
+version = "0.5.0"
 authors = ["Andrei Volnin <wolandr@gmail.com>"]
 license = "MIT"
 description = "Pretty hex dump of bytes slice in the common style."
 readme = "README.md"
-homepage = "https://github.com/wolandr/pretty-hex"
 repository = "https://github.com/wolandr/pretty-hex"
 documentation = "https://docs.rs/pretty-hex"
 categories = ["development-tools::debugging", "no-std"]

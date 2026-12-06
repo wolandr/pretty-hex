@@ -175,10 +175,8 @@ fn test_config() {
         "00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12"
     );
 
-    let cfg = HexConfig {
-        max_bytes: 16,
-        ..HexConfig::default()
-    };
+    let mut cfg = HexConfig::new();
+    cfg.max_bytes = 16;
     assert_eq!(
         format!("{:?}", v.hex_conf(cfg)),
         "Length: 19 (0x13) bytes\n\
@@ -256,8 +254,8 @@ fn test_unsized() {
 
     let x: &NewType = unsafe { &*(&[] as *const [u8] as *const NewType) };
 
-    format!("{}", x.0.hex_dump());
-    format!("{:?}", x.0.hex_dump());
+    let _ = format!("{}", x.0.hex_dump());
+    let _ = format!("{:?}", x.0.hex_dump());
 }
 
 // This test case checks that hex_write works even without the alloc crate.

@@ -82,5 +82,3 @@ Length: 80 (0x50) bytes
 *
 ```
 ---
-
-Inspired by [haskell's pretty-hex](https://hackage.haskell.org/package/pretty-hex-1.0).
