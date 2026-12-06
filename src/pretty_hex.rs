@@ -158,8 +158,8 @@ where
         source.len()
     });
 
-    let max_address = if source.len() <= cfg.width {
-        source.len() + cfg.display_offset
+    let max_address = if source.len() < cfg.width {
+        cfg.display_offset
     } else {
         source.len() - cfg.width + cfg.display_offset
     };

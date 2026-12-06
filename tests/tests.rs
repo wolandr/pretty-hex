@@ -275,3 +275,28 @@ fn test_hex_write_with_simple_config() {
     let have = core::str::from_utf8(&buffer).unwrap();
     assert_eq!(expected, have);
 }
+
+// Issue #14.
+#[test]
+fn test_display_prefix() {
+    let hex_config = HexConfig {
+        title: false,
+        ascii: false,
+        display_offset: 0xfff0,
+        ..Default::default()
+    };
+    assert_eq!(
+        "fff0:   00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00",
+        format!("{buffer:?}", buffer = [0; 16].hex_conf(hex_config))
+    );
+
+    let hex_config = HexConfig {
+        width: 16,
+        display_offset: 0xffff,
+        ..HexConfig::simple()
+    };
+    assert_eq!(
+        "ffff:   00 00 00 00  00 00 00 00  00 00 00 00  00 00 00 00",
+        format!("{buffer:?}", buffer = [0; 16].hex_conf(hex_config))
+    );
+}
